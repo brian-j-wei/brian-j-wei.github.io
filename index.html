@@ -15,7 +15,11 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=21">
+    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=22">
+    <script>
+      // Apply a saved light/dark choice before first paint (otherwise the system setting is used).
+      try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
 
     <script type="importmap">
     { "imports": { "three": "./tte-globe/js/three.module.js", "three/addons/": "./tte-globe/js/jsm/" } }
@@ -30,6 +34,7 @@
         <a href="#research">Research</a>
         <a href="#publications">Publications</a>
         <a href="#projects">Projects</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fas fa-moon" aria-hidden="true"></i></button>
       </div>
     </nav>
     <table style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
@@ -229,7 +234,7 @@
                 <a href="https://vishu26.github.io/">Srikumar Sastry</a>,
                 <a href="https://jacobsn.github.io/">Nathan Jacobs</a>
                 <br>
-                <em>34th ACM SIGSPATIAL International Conference on Advances in Geographic Information Systems</em> <b>(SIGSPATIAL&rsquo;26)</b> <span style="color: red; font-weight: bold;">(Oral)</span>
+                <em>34th ACM SIGSPATIAL International Conference on Advances in Geographic Information Systems</em> <b>(SIGSPATIAL&rsquo;26)</b> <span class="award">(Oral)</span>
                 <div class="btn-row">
                   <a class="btn" href="https://subash-khanal.github.io/genesis/"><i class="fas fa-globe"></i> Website</a>
                   <a class="btn" href="https://arxiv.org/abs/2609.02683"><i class="ai ai-arxiv"></i> Paper</a>
@@ -345,7 +350,7 @@
                 <a href="https://splashing23.github.io/">Dev Gupta</a>,
                 <a href="https://jacobsn.github.io/">Nathan Jacobs</a>
                 <br>
-                <em>TerraBytes II, European Conference on Computer Vision 2026</em> <b>(ECCV&rsquo;26)</b> <em>Workshop</em> <span style="color: red; font-weight: bold; white-space: nowrap;">(Oral, Best Paper Award)</span>
+                <em>TerraBytes II, European Conference on Computer Vision 2026</em> <b>(ECCV&rsquo;26)</b> <em>Workshop</em> <span class="award" style="white-space: nowrap;">(Oral, Best Paper Award)</span>
                 <div class="btn-row">
                   <a class="btn" href="https://vishu26.github.io/terradit/index.html"><i class="fas fa-globe"></i> Website</a>
                   <a class="btn" href="https://arxiv.org/abs/2603.02172"><i class="ai ai-arxiv"></i> Paper</a>
@@ -553,6 +558,32 @@
         });
         card.addEventListener('mouseleave', () => video.pause());
       });
+
+      // Light / dark toggle. With nothing saved the page follows the system setting;
+      // clicking flips the theme, and flipping back to whatever the system wants clears the
+      // saved choice so the page goes back to following the system.
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+      const currentTheme = () => root.dataset.theme || (systemDark.matches ? 'dark' : 'light');
+      function syncThemeBtn() {
+        const dark = currentTheme() === 'dark';
+        themeBtn.querySelector('i').className = dark ? 'fas fa-sun' : 'fas fa-moon';
+        const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        themeBtn.setAttribute('aria-label', label);
+        themeBtn.title = label;
+      }
+      themeBtn.addEventListener('click', () => {
+        const next = currentTheme() === 'dark' ? 'light' : 'dark';
+        const systemTheme = systemDark.matches ? 'dark' : 'light';
+        try {
+          if (next === systemTheme) { delete root.dataset.theme; localStorage.removeItem('theme'); }
+          else { root.dataset.theme = next; localStorage.setItem('theme', next); }
+        } catch (e) { root.dataset.theme = next; }
+        syncThemeBtn();
+      });
+      systemDark.addEventListener('change', syncThemeBtn);
+      syncThemeBtn();
 
       // Publications filter. Three states:
       //   Selected (rows with class "pub-selected"), All, or a topic (rows whose data-topics
