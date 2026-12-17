@@ -324,6 +324,11 @@ h2 {
   display: none;
 }
 
+/* Updates: the Selected view hides items without class "update-selected" */
+#updates.show-selected .timeline li:not(.update-selected) {
+  display: none;
+}
+
 /* the dot */
 .timeline li::after {
   content: "";
@@ -339,7 +344,7 @@ h2 {
 
 .timeline-date {
   flex: 0 0 auto;
-  min-width: 64px;
+  min-width: 92px;        /* fits "Sep 14, 2026" so the text column lines up */
   font-weight: 700;
   color: var(--muted);
   white-space: nowrap;
@@ -611,7 +616,8 @@ span.highlight {
   aspect-ratio: 5 / 2;      /* both cards' pictures get the same box */
 }
 
-.research-visual img {
+.research-visual img,
+.research-visual video {
   position: absolute;
   inset: 10px;
   width: calc(100% - 20px);
@@ -652,7 +658,7 @@ span.highlight {
 }
 
 /* Publication topic filters (under the Publications heading) */
-#publications { scroll-margin-top: 56px; }   /* clear the sticky nav when jumped to */
+#publications, #publications tr.pub { scroll-margin-top: 56px; }   /* clear the sticky nav when jumped to */
 
 /* Topic chips only appear in the All / Filtered view, not under Selected */
 #publications.show-selected .pub-topics { display: none; }

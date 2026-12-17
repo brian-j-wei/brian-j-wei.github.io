@@ -1,0 +1,168 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Cat Nap Splat · Brian Wei</title>
+    <meta name="author" content="Brian Wei">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="../../images/favicon/favicon.ico" sizes="any">
+    <link rel="icon" href="../../images/favicon/books.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap">
+    <link rel="stylesheet" href="../../stylesheet.css?v=22">
+    <script>
+      try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
+    <style>
+      .splat-page { max-width: 1000px; margin: 0 auto; padding: 20px 16px 40px; }
+      .splat-page .back { font-size: 13px; font-weight: 700; }
+      .splat-page h1 { font-family: var(--font-sans); font-size: 26px; margin: 14px 0 14px; }
+      .splat-page .sub { margin: 0 0 14px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+      .viewer {
+        position: relative;
+        height: min(72vh, 680px);
+        border: 1px solid var(--card-border);
+        border-radius: 14px;
+        overflow: hidden;
+        background: #121315;
+        touch-action: none;           /* let the viewer own touch gestures */
+      }
+      .viewer canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+      .viewer canvas:active { cursor: grabbing; }
+      .viewer-status[hidden] { display: none; }
+      .viewer-status {
+        position: absolute; inset: 0; display: grid; place-items: center;
+        color: #c9cdd3; font-size: 14px; pointer-events: none;
+      }
+      .viewer-hint {
+        position: absolute; left: 12px; bottom: 10px;
+        padding: 4px 10px; border-radius: 999px;
+        background: rgba(0,0,0,.45); color: #e4e6e9; font-size: 12px; pointer-events: none;
+      }
+      .viewer-reset {
+        position: absolute; right: 10px; bottom: 8px;
+        font-family: var(--font-sans); font-size: 12px; font-weight: 700;
+        padding: 4px 10px; border-radius: 999px; border: 0; cursor: pointer;
+        background: rgba(0,0,0,.45); color: #e4e6e9;
+      }
+      .viewer-reset:hover { background: var(--hover-fill, var(--hover)); color: #fff; }
+      .splat-notes { margin-top: 14px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+    </style>
+  </head>
+
+  <body>
+    <main class="splat-page">
+      <a class="back" href="../../index.html#misc">&larr; Back to Brian Wei</a>
+      <h1>Cat Nap Splat</h1>
+
+      <div class="viewer" id="viewer">
+        <div class="viewer-status" id="status">Loading splats&hellip;</div>
+        <div class="viewer-hint">Drag to orbit &middot; scroll or pinch to zoom &middot; right-drag to pan</div>
+        <button type="button" class="viewer-reset" id="reset">Reset view</button>
+      </div>
+
+      <p class="splat-notes">
+        Camera poses from <a href="https://colmap.github.io/">COLMAP</a>, trained with
+        <a href="https://github.com/nerfstudio-project/gsplat">gsplat</a> using
+        <a href="https://arxiv.org/abs/2404.09591">3DGS-MCMC</a>.
+      </p>
+    </main>
+
+    <script type="importmap">
+    { "imports": {
+        "three": "../lib/three/three.module.min.js",
+        "three/addons/": "../lib/three/addons/",
+        "@sparkjsdev/spark": "../lib/spark/spark.module.js"
+    } }
+    </script>
+    <script type="module">
+      import * as THREE from 'three';
+      import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+      import { SparkRenderer, SplatMesh } from '@sparkjsdev/spark';
+
+      // cat.spz is in COLMAP world coordinates. SPLAT_TO_DISPLAY moves it into a display frame:
+      // +Y up, the cat at the origin, the capture cameras about 1 unit away. (Applied here as
+      // the mesh transform; baking it into the file with transcodeSpz leaves splat orientations
+      // unrotated.) The video only went around the front of the cat (azimuth about -75 to +100
+      // degrees), so the view is kept to that arc.
+      const SPLAT_TO_DISPLAY = {
+        quaternion: [0.968942, 0.019061, 0.044502, 0.242502],
+        scale: 0.202902,
+        position: [0.222343, 0.577914, 0.593494],
+      };
+      const deg = Math.PI / 180;
+      const VIEW = { fov: 50, start: [-0.667, 0.70, 0.811], minAz: -65 * deg, maxAz: 90 * deg,
+                     swayCenter: 10 * deg, swayAmp: 50 * deg, swayPeriod: 16 };
+
+      const box = document.getElementById('viewer');
+      const status = document.getElementById('status');
+      const renderer = new THREE.WebGLRenderer({ antialias: false });
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      box.prepend(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x121315);
+      const camera = new THREE.PerspectiveCamera(VIEW.fov, 1, 0.01, 50);
+      scene.add(new SparkRenderer({ renderer }));
+
+      const cat = new SplatMesh({
+        url: 'cat.spz',
+        onProgress: e => { if (e.lengthComputable) status.textContent = `Loading splats… ${Math.round(100 * e.loaded / e.total)}%`; },
+        onLoad: () => { status.hidden = true; },
+      });
+      cat.quaternion.set(...SPLAT_TO_DISPLAY.quaternion);
+      cat.scale.setScalar(SPLAT_TO_DISPLAY.scale);
+      cat.position.set(...SPLAT_TO_DISPLAY.position);
+      scene.add(cat);
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.minDistance = 0.35;
+      controls.maxDistance = 2.0;
+      controls.minPolarAngle = 15 * deg;            // not straight down
+      controls.maxPolarAngle = 80 * deg;            // not below the couch
+      controls.minAzimuthAngle = VIEW.minAz;
+      controls.maxAzimuthAngle = VIEW.maxAz;
+
+      // Idle sway: drift slowly back and forth across the covered arc until the visitor grabs it.
+      let swaying = true, swayT = 0, last = performance.now();
+      const startAz = Math.atan2(VIEW.start[0], VIEW.start[2]);
+      // time offset that puts the sway at the starting azimuth (clamped in case it sits past the edge)
+      const swayPhase = () => Math.asin(THREE.MathUtils.clamp((startAz - VIEW.swayCenter) / VIEW.swayAmp, -1, 1)) * VIEW.swayPeriod / (2 * Math.PI);
+      swayT = swayPhase();
+      controls.addEventListener('start', () => { swaying = false; });
+      const sph = new THREE.Spherical();
+      function sway(dt) {
+        swayT += dt;
+        const az = VIEW.swayCenter + VIEW.swayAmp * Math.sin(2 * Math.PI * swayT / VIEW.swayPeriod);
+        sph.setFromVector3(camera.position.clone().sub(controls.target));
+        sph.theta = az;
+        camera.position.setFromSpherical(sph).add(controls.target);
+      }
+
+      function resetView() {
+        camera.position.set(...VIEW.start);
+        controls.target.set(0, 0, 0);
+        controls.update();
+        swayT = swayPhase();
+      }
+      resetView();
+      document.getElementById('reset').addEventListener('click', () => { resetView(); swaying = true; });
+
+      new ResizeObserver(() => {
+        const w = box.clientWidth, h = box.clientHeight;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }).observe(box);
+
+      renderer.setAnimationLoop(now => {
+        const dt = Math.min((now - last) / 1000, 0.1); last = now;
+        if (swaying) sway(dt);
+        controls.update();
+        renderer.render(scene, camera);
+      });
+    </script>
+  </body>
+</html>

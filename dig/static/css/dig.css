@@ -200,6 +200,13 @@ img, video { display: block; max-width: 100%; }
   color: var(--ink-3);
   transform: translateY(var(--rise, 0px));
 }
+.affil.venue {             /* venue line under the affiliation; shares .affil's intro animation */
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--red);
+}
 
 .links {
   display: flex;

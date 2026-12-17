@@ -33,7 +33,7 @@
         <a href="#about">About</a>
         <a href="#research">Research</a>
         <a href="#publications">Publications</a>
-        <a href="#projects">Projects</a>
+        <a href="#misc">Misc</a>
         <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fas fa-moon" aria-hidden="true"></i></button>
       </div>
     </nav>
@@ -66,26 +66,41 @@
           </div>
 
           <!-- UPDATES -->
-          <table id="updates" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+          <table id="updates" class="show-selected" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
             <tr>
               <td style="padding:16px 4px;width:100%;vertical-align:middle">
-                <h2>Updates</h2>
+                <div class="pub-head">
+                  <h2>Updates</h2>
+                  <div class="pub-toggle" role="group" aria-label="Show updates">
+                    <button type="button" class="pub-toggle-btn" data-filter="selected" aria-pressed="true">Selected</button>
+                    <button type="button" class="pub-toggle-btn" data-filter="all" aria-pressed="false">All</button>
+                  </div>
+                </div>
+                <!-- class="update-selected" marks the items shown in the Selected view -->
                 <ul class="timeline">
-                  <li>
-                    <span class="timeline-date">Nov 2026</span>
-                    <span class="timeline-text"><a href="dig/index.html">DIG</a> is now on <a href="https://arxiv.org/abs/2611.13180">arXiv</a>!</span>
+                  <li class="update-selected">
+                    <span class="timeline-date">Dec 17, 2026</span>
+                    <span class="timeline-text"><a href="dig/index.html">DIG</a>, <a href="#pub-phenomap">PhenoMap</a> and <a href="#pub-aeroeva">AeroEVA</a> accepted to <b>ICLR 2027</b>!</span>
+                  </li>
+                  <li class="update-selected">
+                    <span class="timeline-date">Sep 14, 2026</span>
+                    <span class="timeline-text"><a href="https://vishu26.github.io/terradit/index.html">TerraDiT</a> won the <span class="award">Best Paper Award</span> at the <a href="https://terrabytes-workshop.github.io/">TerraBytes II</a> workshop at <b>ECCV 2026</b>!</span>
                   </li>
                   <li>
                     <span class="timeline-date">Aug 2026</span>
                     <span class="timeline-text">Started my PhD at WashU! I'll be joining <a href="https://mvrl.washu.edu/">MVRL</a>.</span>
                   </li>
                   <li>
-                    <span class="timeline-date">Jun 2026</span>
-                    <span class="timeline-text"><a href="terradit-omega/index.html">TerraDiT-&Omega;</a>, <a href="https://vishu26.github.io/terradit/index.html">TerraDiT</a> and <a href="https://dcher95.github.io/TTE/index.html">TTE</a> accepted to ECCV 2026!</span>
+                    <span class="timeline-date">Aug 11, 2026</span>
+                    <span class="timeline-text"><a href="https://subash-khanal.github.io/genesis/">Genesis</a> accepted to <b>ACM SIGSPATIAL 2026</b> as an <span class="award">oral presentation</span>!</span>
                   </li>
-                  <li>
-                    <span class="timeline-date">Nov 2025</span>
-                    <span class="timeline-text"><a href="https://dcher95.github.io/VectorSynth/index.html">VectorSynth</a> accepted to WACV 2026!</span>
+                  <li class="update-selected">
+                    <span class="timeline-date">Jun 18, 2026</span>
+                    <span class="timeline-text"><a href="terradit-omega/index.html">TerraDiT-&Omega;</a>, <a href="https://vishu26.github.io/terradit/index.html">TerraDiT</a> and <a href="https://dcher95.github.io/TTE/index.html">TTE</a> accepted to <b>ECCV 2026</b>!</span>
+                  </li>
+                  <li class="update-selected">
+                    <span class="timeline-date">Nov 10, 2025</span>
+                    <span class="timeline-text"><a href="https://dcher95.github.io/VectorSynth/index.html">VectorSynth</a> accepted to <b>WACV 2026</b>!</span>
                   </li>
                 </ul>
               </td>
@@ -100,21 +115,21 @@
                 <div class="research-grid">
                   <article class="research-card">
                     <div class="research-visual">
-                      <img width="800" height="235" src="images/thumbs/research_dig.webp" alt="DIG: noise in a location representation space is diffused into a geolocation, then decoded to coordinates" loading="lazy">
+                      <video width="480" height="190" src="images/thumbs/teaser_flow.mp4" autoplay muted loop playsinline aria-label="DIG: noise in a location representation space is diffused into a geolocation, then decoded to coordinates"></video>
                     </div>
                     <div class="research-body">
-                      <h3>Taming Generative Models for Downstream Applications</h3>
-                      <p>Beyond producing hyperrealistic imagery, diffusion models can be powerful tools for downstream tasks. I work on diffusion foundation models for satellite imagery that can be controlled with structured geospatial conditions and on using diffusion for prediction tasks such as image geolocalization.</p>
+                      <h3>Generative Modeling for Downstream Applications</h3>
+                      <p>Beyond producing hyperrealistic imagery, generative models are powerful tools for downstream tasks. I've worked on spatial control for satellite image diffusion models, and more recently I've been exploring diffusion models for prediction tasks such as image geolocalization.</p>
                       <a class="research-link" href="#publications" data-topic="generative">See related publications <span aria-hidden="true">&rarr;</span></a>
                     </div>
                   </article>
                   <article class="research-card">
                     <div class="research-visual">
-                      <img width="400" height="377" src="images/thumbs/research_tte.webp" alt="TTE: the globe tessellated into learned Voronoi cells, coloured by their representations" loading="lazy">
+                      <video width="320" height="320" src="images/thumbs/tte_globe.mp4" autoplay muted loop playsinline aria-label="TTE: a spinning globe tessellated into learned Voronoi cells, coloured by their representations"></video>
                     </div>
                     <div class="research-body">
-                      <h3>Representations for Spatiotemporal Understanding</h3>
-                      <p>Where and when something happens carries rich structure. I study encoders that turn coordinates and timestamps into learned representations, from adaptive tessellations of space and time to latent spaces for generative models.</p>
+                      <h3>Spatiotemporal Representation Learning</h3>
+                      <p>Knowing where and when something happens matters for problems ranging from ecology to remote sensing. I've worked on learning spatiotemporal representations by adaptively partitioning space and time, and on how those representations can be used in generative models.</p>
                       <a class="research-link" href="#publications" data-topic="representation">See related publications <span aria-hidden="true">&rarr;</span></a>
                     </div>
                   </article>
@@ -163,18 +178,84 @@
                 <a href="https://danni-beaulieu.github.io/">Danni Beaulieu</a>,
                 <a href="https://jacobsn.github.io/">Nathan Jacobs</a>
                 <br>
-                <em>arXiv preprint</em>
+                <em>International Conference on Learning Representations 2027</em> <b>(ICLR&rsquo;27)</b>
                 <div class="btn-row">
-                  <a class="btn" href="dig/index.html"><i class="fas fa-globe"></i> Website</a>
+                  <a class="btn" href="dig/index.html"><i class="fas fa-globe"></i> Project Page</a>
                   <a class="btn" href="https://arxiv.org/abs/2611.13180"><i class="ai ai-arxiv"></i> Paper</a>
                   <button class="btn btn-bibtex" type="button" data-bibtex="bibtex-xmarks"><i class="fas fa-quote-right"></i> BibTeX</button>
                 </div>
-                <p class="tldr">We propose DIG, a generative model that predicts image geolocations by diffusing in a latent space of location representations, which are then decoded to coordinates.</p>
-                <pre id="bibtex-xmarks" hidden>@article{wei2026dig,
+                <p class="tldr">DIG is a generative model that geolocates images by diffusing in a latent space of location representations (GeoCLIP, TTE, SatCLIP) and decoding to coordinates.</p>
+                <pre id="bibtex-xmarks" hidden>@inproceedings{wei2026dig,
   title     = {X Marks the Spot: Diffusion for Image Geolocalization with Location Representations},
   author    = {Wei, Brian and Hsu, Chih-Chuan and Gao, Tianyi and Cher, Daniel and Xing, Eric and Beaulieu, Danielle and Jacobs, Nathan},
-  journal   = {arXiv preprint arXiv:2611.13180},
-  year      = {2026}
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
+}</pre>
+              </td>
+            </tr>
+
+            <tr class="pub" id="pub-phenomap" data-topics="representation">
+              <td class="pub-teaser" style="padding:20px;width:25%;vertical-align:middle">
+                <div class="one">
+                  <div class="two" id='psm_image'>
+                    <img width="480" height="268" src='images/thumbs/phenomap_teaser.webp' alt="PhenoMap">
+                  </div>
+                </div>
+              </td>
+              <td style="padding:20px;width:75%;vertical-align:middle">
+                <a href="https://brian-j-wei.github.io/"><span class="papertitle">PhenoMap: Phenological Neural Fields for Ecological Mapping</span></a>
+                <br>
+                <a href="https://dcher95.github.io/">Dan Cher</a>,
+                <strong>Brian Wei</strong>,
+                <a href="https://vishu26.github.io/">Srikumar Sastry</a>,
+                <a href="https://ericx003.github.io/">Eric Xing</a>,
+                Phoenix Jarosz,
+                Rowan Sandvig,
+                <a href="https://jacobsn.github.io/">Nathan Jacobs</a>
+                <br>
+                <em>International Conference on Learning Representations 2027</em> <b>(ICLR&rsquo;27)</b>
+                <div class="btn-row">
+                  <button class="btn btn-bibtex" type="button" data-bibtex="bibtex-phenomap"><i class="fas fa-quote-right"></i> BibTeX</button>
+                </div>
+                <p class="tldr">PhenoMap is a neural field that maps plant life cycles (budding, flowering, fruiting, vegetative) by aligning biological foundation models with climate variables.</p>
+                <pre id="bibtex-phenomap" hidden>@inproceedings{cher2027phenomap,
+  title     = {PhenoMap: Phenological Neural Fields for Ecological Mapping},
+  author    = {Cher, Daniel and Wei, Brian and Sastry, Srikumar and Xing, Eric and Jarosz, Phoenix and Sandvig, Rowan and Jacobs, Nathan},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
+}</pre>
+              </td>
+            </tr>
+
+            <tr class="pub" id="pub-aeroeva" data-topics="generative">
+              <td class="pub-teaser" style="padding:20px;width:25%;vertical-align:middle">
+                <div class="one">
+                  <div class="two" id='psm_image'>
+                    <img width="480" height="172" src='images/thumbs/aeroeva_teaser.webp' alt="AeroEVA">
+                  </div>
+                </div>
+              </td>
+              <td style="padding:20px;width:75%;vertical-align:middle">
+                <a href="https://brian-j-wei.github.io/"><span class="papertitle">AeroEVA: Unified World Modeling and VLM Policy Learning for Embodied Aerial Search</span></a>
+                <br>
+                <a href="https://humblegamer.github.io/">Tianyi Gao</a>,
+                <a href="https://danni-beaulieu.github.io/">Danni Beaulieu</a>,
+                <a href="https://leohsuprogramminglab.github.io/">Leo Hsu</a>,
+                <strong>Brian Wei</strong>,
+                Xiaohan Zhang,
+                <a href="https://vishu26.github.io/">Srikumar Sastry</a>,
+                <a href="https://jacobsn.github.io/">Nathan Jacobs</a>
+                <br>
+                <em>International Conference on Learning Representations 2027</em> <b>(ICLR&rsquo;27)</b>
+                <div class="btn-row">
+                  <button class="btn btn-bibtex" type="button" data-bibtex="bibtex-aeroeva"><i class="fas fa-quote-right"></i> BibTeX</button>
+                </div>
+                <p class="tldr">AeroEVA is a single model that unifies a VLM policy and a world model, letting a search drone imagine what it would see one step in each direction before choosing where to fly.</p>
+                <pre id="bibtex-aeroeva" hidden>@inproceedings{gao2027aeroeva,
+  title     = {AeroEVA: Unified World Modeling and VLM Policy Learning for Embodied Aerial Search},
+  author    = {Gao, Tianyi and Beaulieu, Danielle and Hsu, Chih-Chuan and Wei, Brian and Zhang, Xiaohan and Sastry, Srikumar and Jacobs, Nathan},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
 }</pre>
               </td>
             </tr>
@@ -204,7 +285,7 @@
                   <a class="btn" href="https://arxiv.org/abs/2609.21872"><i class="ai ai-arxiv"></i> Paper</a>
                   <button class="btn btn-bibtex" type="button" data-bibtex="bibtex-chronosphere"><i class="fas fa-quote-right"></i> BibTeX</button>
                 </div>
-                <p class="tldr">We introduce Chronosphere, a spatio-temporal neural field that learns climate representations by adaptively tessellating the spacetime torus with local basis experts.</p>
+                <p class="tldr">Chronosphere is a spatio-temporal neural field that learns climate representations by adaptively tessellating the spacetime torus with local basis experts.</p>
                 <pre id="bibtex-chronosphere" hidden>@article{cher2026chronosphere,
   title     = {Chronosphere: Space-Time Tessellation of Local Climate Experts},
   author    = {Cher, Daniel and Xing, Eric and Li, Kexing and Wei, Brian and Corley, Isaac and Jacobs, Nathan},
@@ -236,12 +317,13 @@
                 <br>
                 <em>34th ACM SIGSPATIAL International Conference on Advances in Geographic Information Systems</em> <b>(SIGSPATIAL&rsquo;26)</b> <span class="award">(Oral)</span>
                 <div class="btn-row">
-                  <a class="btn" href="https://subash-khanal.github.io/genesis/"><i class="fas fa-globe"></i> Website</a>
+                  <a class="btn" href="https://subash-khanal.github.io/genesis/"><i class="fas fa-globe"></i> Project Page</a>
                   <a class="btn" href="https://arxiv.org/abs/2609.02683"><i class="ai ai-arxiv"></i> Paper</a>
+                  <a class="btn" href="https://github.com/mvrl/genesis"><i class="fab fa-github"></i> Code</a>
                   <a class="btn" href="https://huggingface.co/MVRL/genesis">🤗 Models</a>
                   <button class="btn btn-bibtex" type="button" data-bibtex="bibtex-genesis"><i class="fas fa-quote-right"></i> BibTeX</button>
                 </div>
-                <p class="tldr">We propose Genesis, a generative engine that completes multi-scale satellite image pyramids from sparse seeds while preserving spatial and cross-scale consistency.</p>
+                <p class="tldr">Genesis is a generative engine that completes multi-scale satellite image pyramids from sparse seeds while preserving spatial and cross-scale consistency.</p>
                 <pre id="bibtex-genesis" hidden>@inproceedings{khanal2026genesis,
   title     = {Genesis: A Generative Engine for Hierarchical Satellite Image
                Synthesis},
@@ -253,7 +335,7 @@
             </tr>
 
 
-            <tr class="pub pub-selected" data-topics="generative">
+            <tr class="pub pub-selected" id="pub-terradit-omega" data-topics="generative">
               <td class="pub-teaser" style="padding:20px;width:25%;vertical-align:middle">
                 <div class="one hover-video" id="omega-anim-card" style="text-align:center;">
                   <div class="two" id='psm_image'>
@@ -274,13 +356,13 @@
                 <br>
                 <em>European Conference on Computer Vision 2026</em> <b>(ECCV&rsquo;26)</b>
                 <div class="btn-row">
-                  <a class="btn" href="terradit-omega/index.html"><i class="fas fa-globe"></i> Website</a>
+                  <a class="btn" href="terradit-omega/index.html"><i class="fas fa-globe"></i> Project Page</a>
                   <a class="btn" href="https://arxiv.org/abs/2606.31029"><i class="ai ai-arxiv"></i> Paper</a>
                   <a class="btn" href="https://github.com/mvrl/TerraDiT"><i class="fab fa-github"></i> Code</a>
                   <a class="btn" href="https://huggingface.co/MVRL/TerraDiT">🤗 Models</a>
                   <button class="btn btn-bibtex" type="button" data-bibtex="bibtex-terraditomega"><i class="fas fa-quote-right"></i> BibTeX</button>
                 </div>
-                <p class="tldr">We propose TerraDiT-&Omega;, a diffusion model for satellite imagery that is promptable with any geospatial primitive (polygons, polylines, bounding boxes, points) grounded in text.</p>
+                <p class="tldr">TerraDiT-&Omega; is a diffusion model for satellite imagery that is promptable with any geospatial primitive (polygons, polylines, bounding boxes, points) grounded in text.</p>
                 <pre id="bibtex-terraditomega" hidden>@inproceedings{wei2026terraditomega,
   title     = {TerraDiT-$\Omega$: Unified Spatial Control for Satellite Image
                Synthesis with Any Geospatial Primitive},
@@ -312,13 +394,13 @@
                 <br>
                 <em>European Conference on Computer Vision 2026</em> <b>(ECCV&rsquo;26)</b>
                 <div class="btn-row">
-                  <a class="btn" href="https://dcher95.github.io/TTE/index.html"><i class="fas fa-globe"></i> Website</a>
+                  <a class="btn" href="https://dcher95.github.io/TTE/index.html"><i class="fas fa-globe"></i> Project Page</a>
                   <a class="btn" href="https://arxiv.org/abs/2606.27514"><i class="ai ai-arxiv"></i> Paper</a>
                   <a class="btn" href="https://github.com/mvrl/TTE"><i class="fab fa-github"></i> Code</a>
                   <a class="btn" href="https://huggingface.co/MVRL/TTE">🤗 Models</a>
                   <button class="btn btn-bibtex" type="button" data-bibtex="bibtex-tte"><i class="fas fa-quote-right"></i> BibTeX</button>
                 </div>
-                <p class="tldr">We introduce TTE, a geolocation encoder that learns representations by tessellating the Earth's sphere using Voronoi partitioning.</p>
+                <p class="tldr">TTE is a geolocation encoder that learns representations by tessellating the Earth's sphere using Voronoi partitioning.</p>
                 <pre id="bibtex-tte" hidden>@inproceedings{cher2026tte,
   title     = {Tesselating The Earth},
   author    = {Cher, Daniel and Iqbal, Hamza and Xing, Eric and Wei, Brian and Jacobs, Nathan},
@@ -352,13 +434,13 @@
                 <br>
                 <em>TerraBytes II, European Conference on Computer Vision 2026</em> <b>(ECCV&rsquo;26)</b> <em>Workshop</em> <span class="award" style="white-space: nowrap;">(Oral, Best Paper Award)</span>
                 <div class="btn-row">
-                  <a class="btn" href="https://vishu26.github.io/terradit/index.html"><i class="fas fa-globe"></i> Website</a>
+                  <a class="btn" href="https://vishu26.github.io/terradit/index.html"><i class="fas fa-globe"></i> Project Page</a>
                   <a class="btn" href="https://arxiv.org/abs/2603.02172"><i class="ai ai-arxiv"></i> Paper</a>
                   <a class="btn" href="https://github.com/mvrl/TerraDiT"><i class="fab fa-github"></i> Code</a>
                   <a class="btn" href="https://huggingface.co/MVRL/TerraDiT">🤗 Models</a>
                   <button class="btn btn-bibtex" type="button" data-bibtex="bibtex-terradit"><i class="fas fa-quote-right"></i> BibTeX</button>
                 </div>
-                <p class="tldr">We propose TerraDiT, a diffusion transformer for satellite image synthesis conditioned on sparse point prompts that enable annotation-efficient, spatially precise generation.</p>
+                <p class="tldr">TerraDiT is a diffusion transformer for satellite image synthesis conditioned on sparse point prompts, enabling annotation-efficient, spatially precise generation.</p>
                 <pre id="bibtex-terradit" hidden>@article{sastry2026terradit,
   title     = {TerraDiT: Point-Conditioned Diffusion Transformer for Satellite Image Synthesis},
   author    = {Sastry, Srikumar and Cher, Daniel and Wei, Brian and Dhakal, Aayush and Khanal, Subash and Gupta, Dev and Jacobs, Nathan},
@@ -369,7 +451,7 @@
             </tr>
 
 
-            <tr class="pub pub-selected" data-topics="generative">
+            <tr class="pub pub-selected" data-topics="generative representation">
               <td class="pub-teaser" style="padding:20px;width:25%;vertical-align:middle">
                 <div class="one">
                   <div class="two" id='psm_image'>
@@ -387,13 +469,13 @@
                 <br>
                 <em>IEEE/CVF Winter Conference on Applications of Computer Vision 2026</em> <b>(WACV&rsquo;26)</b>
                 <div class="btn-row">
-                  <a class="btn" href="https://dcher95.github.io/VectorSynth/index.html"><i class="fas fa-globe"></i> Website</a>
+                  <a class="btn" href="https://dcher95.github.io/VectorSynth/index.html"><i class="fas fa-globe"></i> Project Page</a>
                   <a class="btn" href="https://arxiv.org/abs/2511.07744"><i class="ai ai-arxiv"></i> Paper</a>
                   <a class="btn" href="https://github.com/mvrl/VectorSynth"><i class="fab fa-github"></i> Code</a>
                   <a class="btn" href="https://huggingface.co/collections/MVRL/vectorsynth">🤗 Models</a>
                   <button class="btn btn-bibtex" type="button" data-bibtex="bibtex-vectorsynth"><i class="fas fa-quote-right"></i> BibTeX</button>
                 </div>
-                <p class="tldr">We introduce VectorSynth, a diffusion-based model that generates pixel-accurate satellite imagery from polygonal geographic annotations with semantic attributes.</p>
+                <p class="tldr">VectorSynth is a diffusion-based model that generates pixel-accurate satellite imagery from polygonal geographic annotations with semantic attributes.</p>
                 <pre id="bibtex-vectorsynth" hidden>@inproceedings{cher2026vectorsynth,
   title     = {VectorSynth: Fine-Grained Satellite Image Synthesis with
                Structured Semantics},
@@ -408,10 +490,29 @@
           </tbody></table>
 
           <!-- Projects -->
-          <table id="projects" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+          <table id="misc" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
             <tr>
               <td colspan="2" style="padding:16px 4px 8px;">
-                <h2>Projects</h2>
+                <h2>Misc</h2>
+              </td>
+            </tr>
+
+            <tr>
+              <td style="padding:20px;width:25%;vertical-align:middle">
+                <div class="one hover-video">
+                  <div class="two" id='psm_image'>
+                    <img width="480" height="480" src='images/thumbs/cat_splat.webp' alt="3D Gaussian Splatting reconstruction of a sleeping cat">
+                    <video width="480" height="480" class="hover-anim" src="images/thumbs/cat_splat.mp4"
+                           muted loop playsinline preload="none"></video>
+                  </div>
+                </div>
+              </td>
+              <td style="padding:20px;width:75%;vertical-align:middle">
+                <a href="misc/cat/index.html"><span class="papertitle">Cat Nap Splat</span></a>
+                <div class="btn-row">
+                  <a class="btn" href="misc/cat/index.html"><i class="fas fa-cube"></i> Interactive 3D</a>
+                </div>
+                <p>This is my cat, Tofu. She is napping on my couch. Click the button above for an interactive 3DGS rendering of this peaceful scene.</p>
               </td>
             </tr>
 
@@ -585,18 +686,36 @@
       systemDark.addEventListener('change', syncThemeBtn);
       syncThemeBtn();
 
+      // Updates: Selected (items with class "update-selected") or All.
+      const updTable = document.getElementById('updates');
+      const updButtons = updTable.querySelectorAll('.pub-toggle-btn');
+      updButtons.forEach(btn => btn.addEventListener('click', () => {
+        updTable.classList.toggle('show-selected', btn.dataset.filter === 'selected');
+        updButtons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      }));
+
       // Publications filter. Three states:
       //   Selected (rows with class "pub-selected"), All, or a topic (rows whose data-topics
       //   contains it). While a topic is on, the "All" button reads "Filtered".
       const pubTable = document.getElementById('publications');
-      const pubButtons = document.querySelectorAll('.pub-toggle-btn');
-      const allBtn = document.querySelector('.pub-toggle-btn[data-filter="all"]');
+      const pubButtons = pubTable.querySelectorAll('.pub-toggle-btn');
+      const allBtn = pubTable.querySelector('.pub-toggle-btn[data-filter="all"]');
       const topicBtns = document.querySelectorAll('.pub-topic');
       const clearBtn = document.querySelector('.pub-topic-clear');
       const pubRows = pubTable.querySelectorAll('tr.pub');
 
+      // Rows with data-selected-after="<row id>" sit elsewhere in the Selected view:
+      // they move after that row there, and back to their place in the HTML otherwise.
+      const movedRows = [...pubTable.querySelectorAll('tr.pub[data-selected-after]')]
+        .map(r => ({ row: r, home: r.previousElementSibling, anchor: document.getElementById(r.dataset.selectedAfter) }));
+      function orderPubRows(selected) {
+        movedRows.forEach(m => (selected ? m.anchor : m.home).after(m.row));
+      }
+      orderPubRows(pubTable.classList.contains('show-selected'));
+
       function setPubFilter(mode, topic) {   // mode: 'selected' | 'all' | 'topic'
         pubTable.classList.toggle('show-selected', mode === 'selected');
+        orderPubRows(mode === 'selected');
         pubRows.forEach(r => {
           r.hidden = mode === 'topic' && !(r.dataset.topics || '').split(' ').includes(topic);
         });
@@ -620,6 +739,16 @@
         setPubFilter('topic', a.dataset.topic);
         pubTable.scrollIntoView({ behavior: 'smooth', block: 'start' });
         history.replaceState(null, '', '#publications');
+      }));
+
+      // Links to a single paper (href="#pub-..."): switch to All first so the row is visible.
+      document.querySelectorAll('a[href^="#pub-"]').forEach(a => a.addEventListener('click', e => {
+        const row = document.getElementById(a.getAttribute('href').slice(1));
+        if (!row) return;
+        e.preventDefault();
+        setPubFilter('all');
+        row.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', a.getAttribute('href'));
       }));
     })();
     </script>
