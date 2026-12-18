@@ -243,6 +243,7 @@ img, video { display: block; max-width: 100%; }
 }
 a.btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(230, 180, 80, .08); }
 .btn.is-soon { color: var(--ink-3); border-style: dashed; cursor: default; }
+.btn-emoji { font-size: 16px; line-height: 1; }
 .btn small { font: 500 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
 
 /* big "scroll to dig deeper" on the opening screen (only when the scroll intro runs) */
