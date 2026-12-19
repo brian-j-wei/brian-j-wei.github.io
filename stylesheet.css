@@ -493,6 +493,12 @@ h2 {
   border-radius: 0;
 }
 
+/* TerriFi hover video is square: narrow it so it stays near the teaser's height */
+#terrifi-anim-card .hover-anim {
+  width: 66%;
+  left: 17%;
+}
+
 /* TTE teaser is nearly square, so show it a bit smaller */
 #tte-globe-card {
   width: 125px;
