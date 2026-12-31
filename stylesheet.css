@@ -738,3 +738,20 @@ span.highlight {
 .theme-toggle:focus-visible {
   color: var(--link);
 }
+
+/* Misc: "Pet friends" - two splat thumbnails side by side, centred, name underneath */
+.pets {
+  text-align: center;
+}
+.pets-row {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin-top: 14px;
+}
+.pet {
+  margin: 0;
+}
+.pet figcaption {
+  margin-top: 10px;
+}

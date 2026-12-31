@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=22">
+    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=23">
     <script>
       // Apply a saved light/dark choice before first paint (otherwise the system setting is used).
       try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}
@@ -157,7 +157,7 @@
               </td>
             </tr>
 
-            <tr class="pub pub-selected" data-topics="generative representation">
+            <tr class="pub pub-selected" data-selected-order="1" data-topics="generative representation">
               <td class="pub-teaser" style="padding:20px;width:25%;vertical-align:middle">
                 <div class="one hover-video">
                   <div class="two" id='psm_image'>
@@ -196,19 +196,21 @@
               </td>
             </tr>
 
-            <tr class="pub" id="pub-phenomap" data-topics="representation">
+            <tr class="pub pub-selected" data-selected-order="3" id="pub-phenomap" data-topics="representation">
               <td class="pub-teaser" style="padding:20px;width:25%;vertical-align:middle">
-                <div class="one">
+                <div class="one hover-video">
                   <div class="two" id='psm_image'>
-                    <img width="480" height="268" src='images/thumbs/phenomap_teaser.webp' alt="PhenoMap">
+                    <img width="800" height="461" src='images/thumbs/phenomap_pca.webp' alt="PhenoMap">
+                    <video width="512" height="306" class="hover-anim" src="images/thumbs/phenomap_months.mp4"
+                           muted loop playsinline preload="none"></video>
                   </div>
                 </div>
               </td>
               <td style="padding:20px;width:75%;vertical-align:middle">
-                <a href="https://brian-j-wei.github.io/"><span class="papertitle">PhenoMap: Phenological Neural Fields for Ecological Mapping</span></a>
+                <a href="https://dcher95.github.io/PhenoMap/"><span class="papertitle">PhenoMap: Phenological Neural Fields for Ecological Mapping</span></a>
                 <br>
-                <a href="https://dcher95.github.io/">Dan Cher</a>,
-                <strong>Brian Wei</strong>,
+                <a href="https://dcher95.github.io/">Dan Cher*</a>,
+                <strong>Brian Wei</strong>*,
                 <a href="https://vishu26.github.io/">Srikumar Sastry</a>,
                 <a href="https://ericx003.github.io/">Eric Xing</a>,
                 Phoenix Jarosz,
@@ -217,6 +219,10 @@
                 <br>
                 <em>International Conference on Learning Representations 2027</em> <b>(ICLR&rsquo;27)</b>
                 <div class="btn-row">
+                  <a class="btn" href="https://dcher95.github.io/PhenoMap/"><i class="fas fa-globe"></i> Project Page</a>
+                  <a class="btn" href="https://arxiv.org/abs/2612.42360"><i class="ai ai-arxiv"></i> Paper</a>
+                  <a class="btn" href="https://github.com/mvrl/phenomap"><i class="fab fa-github"></i> Code</a>
+                  <a class="btn" href="https://huggingface.co/MVRL/PhenoMap-L">🤗 Models</a>
                   <button class="btn btn-bibtex" type="button" data-bibtex="bibtex-phenomap"><i class="fas fa-quote-right"></i> BibTeX</button>
                 </div>
                 <p class="tldr">PhenoMap is a neural field that maps plant life cycles (budding, flowering, fruiting, vegetative) by aligning biological foundation models with climate variables.</p>
@@ -238,7 +244,7 @@
                 </div>
               </td>
               <td style="padding:20px;width:75%;vertical-align:middle">
-                <a href="https://brian-j-wei.github.io/"><span class="papertitle">AeroEVA: Unified World Modeling and VLM Policy Learning for Embodied Aerial Search</span></a>
+                <a href="https://humblegamer.github.io/aeroeva/"><span class="papertitle">AeroEVA: Unified World Modeling and VLM Policy Learning for Embodied Aerial Search</span></a>
                 <br>
                 <a href="https://humblegamer.github.io/">Tianyi Gao</a>,
                 <a href="https://danni-beaulieu.github.io/">Danni Beaulieu</a>,
@@ -250,6 +256,7 @@
                 <br>
                 <em>International Conference on Learning Representations 2027</em> <b>(ICLR&rsquo;27)</b>
                 <div class="btn-row">
+                  <a class="btn" href="https://humblegamer.github.io/aeroeva/"><i class="fas fa-globe"></i> Project Page</a>
                   <button class="btn btn-bibtex" type="button" data-bibtex="bibtex-aeroeva"><i class="fas fa-quote-right"></i> BibTeX</button>
                 </div>
                 <p class="tldr">AeroEVA is a single model that unifies a VLM policy and a world model, letting a search drone imagine what it would see one step in each direction before choosing where to fly.</p>
@@ -263,11 +270,11 @@
             </tr>
 
 
-            <tr class="pub" id="pub-terrifi" data-topics="representation">
+            <tr class="pub pub-selected" data-selected-order="4" id="pub-terrifi" data-topics="representation">
               <td class="pub-teaser" style="padding:20px;width:25%;vertical-align:middle">
                 <div class="one hover-video" id="terrifi-anim-card">
                   <div class="two" id='psm_image'>
-                    <img width="480" height="275" src='images/thumbs/terrifi_teaser.webp' alt="TerriFi">
+                    <img width="800" height="448" src='images/thumbs/terrifi_teaser.webp?v=2' alt="TerriFi">
                     <video width="400" height="400" class="hover-anim" src="images/thumbs/terrifi.mp4"
                            muted loop playsinline preload="none"></video>
                   </div>
@@ -376,7 +383,7 @@
             </tr>
 
 
-            <tr class="pub pub-selected" id="pub-terradit-omega" data-topics="generative">
+            <tr class="pub pub-selected" data-selected-order="2" id="pub-terradit-omega" data-topics="generative">
               <td class="pub-teaser" style="padding:20px;width:25%;vertical-align:middle">
                 <div class="one hover-video" id="omega-anim-card" style="text-align:center;">
                   <div class="two" id='psm_image'>
@@ -492,7 +499,7 @@
             </tr>
 
 
-            <tr class="pub pub-selected" data-topics="generative representation">
+            <tr class="pub pub-selected" data-selected-order="5" data-topics="generative representation">
               <td class="pub-teaser" style="padding:20px;width:25%;vertical-align:middle">
                 <div class="one">
                   <div class="two" id='psm_image'>
@@ -540,25 +547,6 @@
 
             <tr>
               <td style="padding:20px;width:25%;vertical-align:middle">
-                <div class="one hover-video">
-                  <div class="two" id='psm_image'>
-                    <img width="480" height="480" src='images/thumbs/cat_splat.webp' alt="3D Gaussian Splatting reconstruction of a sleeping cat">
-                    <video width="480" height="480" class="hover-anim" src="images/thumbs/cat_splat.mp4"
-                           muted loop playsinline preload="none"></video>
-                  </div>
-                </div>
-              </td>
-              <td style="padding:20px;width:75%;vertical-align:middle">
-                <a href="misc/cat/index.html"><span class="papertitle">Cat Nap Splat</span></a>
-                <div class="btn-row">
-                  <a class="btn" href="misc/cat/index.html"><i class="fas fa-cube"></i> Interactive 3D</a>
-                </div>
-                <p>This is my cat, Tofu. She is napping on my couch. Click the button above for an interactive 3DGS rendering of this peaceful scene.</p>
-              </td>
-            </tr>
-
-            <tr>
-              <td style="padding:20px;width:25%;vertical-align:middle">
                 <div class="one">
                   <div class="two" id='psm_image'>
                     <img width="480" height="468" src='images/thumbs/robotics_teaser.jpg'>
@@ -594,6 +582,36 @@
               </td>
             </tr>
 
+
+            <tr>
+              <td colspan="2" style="padding:20px;">
+                <div class="pets">
+                  <span class="papertitle">Pet friends</span>
+                  <div class="pets-row">
+                    <figure class="pet">
+                      <div class="one hover-video">
+                        <div class="two">
+                          <img width="480" height="480" src='images/thumbs/cat_splat.webp' alt="Tofu the cat, asleep">
+                          <video width="480" height="480" class="hover-anim" src="images/thumbs/cat_splat.mp4"
+                                 muted loop playsinline preload="none"></video>
+                        </div>
+                      </div>
+                      <figcaption>Tofu</figcaption>
+                    </figure>
+                    <figure class="pet">
+                      <div class="one hover-video">
+                        <div class="two">
+                          <img width="480" height="480" src='images/thumbs/arlo_splat.webp?v=2' alt="Arlo the golden retriever, asleep">
+                          <video width="480" height="480" class="hover-anim" src="images/thumbs/arlo_splat.mp4?v=2"
+                                 muted loop playsinline preload="none"></video>
+                        </div>
+                      </div>
+                      <figcaption>Arlo</figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </td>
+            </tr>
 
           </tbody></table>
 
@@ -745,12 +763,14 @@
       const clearBtn = document.querySelector('.pub-topic-clear');
       const pubRows = pubTable.querySelectorAll('tr.pub');
 
-      // Rows with data-selected-after="<row id>" sit elsewhere in the Selected view:
-      // they move after that row there, and back to their place in the HTML otherwise.
-      const movedRows = [...pubTable.querySelectorAll('tr.pub[data-selected-after]')]
-        .map(r => ({ row: r, home: r.previousElementSibling, anchor: document.getElementById(r.dataset.selectedAfter) }));
+      // The Selected view orders rows by data-selected-order; every other view
+      // keeps the order they have in the HTML.
+      const pubHomeOrder = [...pubTable.querySelectorAll('tr.pub')];
       function orderPubRows(selected) {
-        movedRows.forEach(m => (selected ? m.anchor : m.home).after(m.row));
+        const rows = selected
+          ? [...pubHomeOrder].sort((a, b) => (+a.dataset.selectedOrder || 99) - (+b.dataset.selectedOrder || 99))
+          : pubHomeOrder;
+        rows.forEach(r => r.parentNode.appendChild(r));
       }
       orderPubRows(pubTable.classList.contains('show-selected'));
 
